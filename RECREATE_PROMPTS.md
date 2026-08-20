@@ -1,0 +1,143 @@
+# Second Brain — Recreation Prompts (exact, for this repo)
+
+These are the literal prompts, in the order actually run (matching this repo's
+git history), that produced everything in this repository — no placeholders.
+Run these six against a fresh agent session in an empty directory and you get
+this exact project back.
+
+## 0 — wire CLAUDE.md into the system prompt pipeline
+
+```
+Add this line to my assistant's system prompt / custom instructions:
+
+At the start of every session, read and follow "/Users/jeffreyrogiers/Library/CloudStorage/GoogleDrive-jeffrey@equis.capital/My Drive/second-brain/CLAUDE.md" — it configures you as the maintainer of my second-brain wiki.
+
+Start a new chat afterward — it only takes effect in chats opened after this is saved.
+```
+
+## 1 — scaffold the wiki (README, index.md, log.md, raw/README.md, Obsidian conventions)
+
+```
+Bootstrap a portable, AI-maintained Markdown wiki called a second brain at the
+current directory.
+
+Create this structure:
+
+raw/ — immutable sources only (the assistant never edits or deletes these);
+add raw/README.md explaining the ingest trigger.
+wiki/index.md — catalog of every page, one line each:
+- [[slug]] — summary  <!-- sources: N, updated: YYYY-MM-DD -->
+grouped under empty Overview/Sources/Entities/Concepts/Comparisons sections.
+wiki/log.md — append-only timeline, one line each:
+## [YYYY-MM-DD] <op> | ...
+seeded with a real-dated init entry noting what was scaffolded.
+docs/obsidian-markdown.md — a terse cheat sheet (wikilinks, embeds, callouts,
+frontmatter properties, tags, highlight/math/mermaid/footnote syntax),
+crediting kepano/obsidian-skills (MIT), closing with a rule against
+Obsidian-plugin-only syntax so pages stay portable in any editor.
+README.md — pitch it as "you read it, Claude writes it": a one-paragraph
+pitch, a linked feature list (capture & ingest, ask & digest, health-check,
+chat-history import, local search, sync/mobile, Obsidian view, backups,
+optional add-ons), the folder layout, the one-line system-prompt setup
+instructions with macOS/Windows copy-path steps, and example trigger phrases
+for every operation.
+.gitignore — the usual OS/editor cruft plus Python.
+
+Don't create wiki/sources/, wiki/entities/, wiki/concepts/, or
+wiki/comparisons/ yet — those are created on first use, not scaffolded empty.
+```
+
+## 2 — write CLAUDE.md and docs/guide.md
+
+```
+Write CLAUDE.md: the rulebook for this second-brain wiki. Define the
+assistant's role as maintainer (reads sources, writes wiki pages, keeps them
+consistent — not a generic chat assistant). Three layers — raw/ (immutable
+sources), wiki/ (sources/, entities/, concepts/, comparisons/, index.md,
+log.md, overview.md, owned by the assistant), and CLAUDE.md itself, co-evolved
+with me. Pages use kebab-case filenames, YAML frontmatter (title, type,
+created, updated, sources), [[wikilinks]], citations, no orphans. Define
+trigger-phrase operations: ingest one file, ingest all (unprocessed-set loop,
+log each file immediately so an interrupted run resumes cleanly), ingest chat
+history (index previews in place, cluster by topic, write only approved
+clusters, never copy the raw export into the folder), capture (dated
+notes.md bullet or append to an existing page), query (cited answer, offer to
+file it), digest (recap recent log.md activity), backup (run a script or give
+manual steps), lint (propose fixes, apply only on confirmation; self-nudge
+once per session only if the wiki changed since the last lint AND 7+ days
+passed since the last lint-or-decline, logged as such to silence the nudge).
+Point the syntax rules at docs/obsidian-markdown.md.
+
+Also write docs/guide.md, overflow detail beyond the README: sync/mobile
+behavior (capture and read anywhere, maintain from a computer only), backups
+and restore (per-file version history via the sync provider, plus a full zip
+snapshot), importing past chats per provider (Claude/ChatGPT/Gemini/
+Perplexity export steps), using Obsidian, running the Python helpers, and
+optional add-ons (web clipper, Obsidian Canvas/Bases, search upgrade) — each
+ending in a literal copy-pasteable "Prompt:".
+```
+
+## 3 — add tools/search.py and tools/backup.py
+
+```
+Write tools/search.py: dependency-free BM25 search over markdown files in
+wiki/, locating wiki/ relative to the script's own path so it works from any
+cwd. CLI: search.py "query", -n N, --wiki PATH, --self-test. Classic BM25
+(k1=1.5, b=0.75) over lowercase alphanumeric tokens, positive-scoring results
+only, sorted descending.
+
+Also write tools/backup.py: dependency-free CLI to zip the brain folder into
+a timestamped snapshot outside itself. CLI: backup.py, backup.py <dest-dir>,
+--self-test. Same-day reruns increment (_02, _03, …) instead of overwriting;
+archive only the brain folder, preserving its name as the top-level zip entry.
+
+Wire both into CLAUDE.md's Operations section, and note in README/guide that
+these need a code-execution environment (Claude Code) — a plain filesystem
+connector falls back to reading index.md directly instead of running search.
+```
+
+## 4 — add tools/chat_import.py
+
+```
+Write tools/chat_import.py: dependency-free CLI to index and selectively
+extract LLM chat exports, so the assistant can ingest only the useful ones
+without loading a whole export into context. Support ChatGPT's and Claude.ai's
+conversations.json and Claude Code's local session .jsonl files. CLI:
+index <path> [--json] (title/date/size/preview per conversation, never full
+text), show <path> <id> (full transcript of one chosen conversation),
+--self-test. Normalize epoch or ISO dates to YYYY-MM-DD.
+
+Wire the "ingest my chat history" operation (index → cluster by topic → ask
+which to keep → distill only approved clusters, never store the raw export)
+and its per-provider export steps into CLAUDE.md and docs/guide.md.
+```
+
+## 5 — add LICENSE and README license note
+
+```
+Add an MIT LICENSE file for this repo, and a short License section at the
+bottom of README.md crediting kepano/obsidian-skills for the Obsidian-markdown
+conventions this wiki reuses.
+```
+
+---
+
+## Add-ons (not part of the build history — run on demand when needed)
+
+```
+Set up defuddle for web capture: check Node.js is installed, run
+npm install -g defuddle, then defuddle parse "<url-or-file.html>" --md -o
+raw/<slug>.md to save cleaned markdown into raw/, and ingest it.
+```
+
+```
+Set up Obsidian Canvas/Bases support: read the relevant skill in
+kepano/obsidian-skills (json-canvas, obsidian-bases, or obsidian-cli) and
+follow it to create a .canvas map / .base view over my key wiki pages.
+```
+
+```
+Upgrade the wiki's search to qmd: install the qmd CLI, index wiki/, verify
+it returns results, then update the Search tool section of CLAUDE.md to call
+qmd instead of tools/search.py.
+```
