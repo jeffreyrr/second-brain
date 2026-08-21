@@ -168,6 +168,77 @@ export into this folder, and never bulk-import every conversation. It's a one-ti
 
 Log line: `## [DATE] ingest | chat history: <grouping> (N chats)`
 
+### Deep research (user says "deep research <topic>" / "research this")
+
+Fill a knowledge gap by finding sources on the web, saving them as real raw sources,
+running the normal ingest pipeline on them, then filing a short synthesis that ties
+the batch together. Steps 1–5 never write wiki pages directly — only step 6
+(synthesis) and **Ingest** (above) do the writing. Can be user-initiated or offered
+from **Lint**'s "data gaps fillable with a web search" finding.
+
+1. **Scope and decompose.** Confirm the topic/question in one line if it's at all
+   ambiguous. Derive `<topic-slug>` (kebab-case) from it — used for the folder in
+   step 4. Then break it into **2–5 sub-questions** that together cover the topic
+   (e.g. definition/background, current state, tradeoffs, notable
+   examples/counterarguments) — list them briefly to the user; skip this breakdown
+   for a narrow, single-fact lookup.
+2. **Search.** For each sub-question, run a couple of varied WebSearch queries
+   (different phrasing/angles) rather than one query per topic overall. Favor a mix
+   of source types (primary/official docs, independent analysis, news) over
+   many results from one type — a batch that's all vendor blogs or all one outlet
+   is a bias risk worth actively avoiding.
+3. **Shortlist.** Present candidate sources (title, URL, one-line relevance, and
+   which sub-question(s) it addresses) — usually 5–10. Flag anything with an obvious
+   slant (vendor content, opinion piece, single-study preprint) so the user's pick is
+   bias-aware. **Ask the user which to pull in** before downloading anything; this
+   should be discriminating, not a bulk scrape. Recommend the strongest few, and
+   prefer covering more sub-questions over piling onto one.
+4. **Download to `raw/`, verbatim.** For each approved URL, save real content — not an
+   AI summary — to `raw/research/<topic-slug>/<source-slug>.md`:
+   - Prefer **defuddle**, the same tool used for HTML sources: `defuddle parse
+     "<url>" --md -o raw/research/<topic-slug>/<source-slug>.md` (needs Node; offer the
+     install prompt in `docs/guide.md` if missing).
+   - If defuddle isn't available, WebFetch the URL with a prompt that asks for the
+     full article text verbatim, no summarization — then save that output yourself.
+     Flag to the user that this path is less reliable (WebFetch can still condense
+     long pages), so defuddle is preferred when possible.
+   - Prepend a small provenance header so the source stays traceable:
+     ```yaml
+     ---
+     title: Page Title
+     url: https://...
+     fetched: YYYY-MM-DD
+     ---
+     ```
+   - Skip a URL if a file for it already exists anywhere under that topic folder
+     (dedup by the `url:` field) — re-running research on the same topic shouldn't
+     re-download what's already there.
+5. **Ingest.** Run the normal **Ingest** steps (single-source, or **ingest all** if
+   several files landed) over the newly downloaded files — summaries, entity/concept
+   updates, `overview.md`, `index.md`, and one `log.md` line per source, exactly as
+   any other ingest.
+6. **Synthesize.** Once every source in the batch is ingested, file one short
+   `comparisons/research-<topic-slug>.md` (`type: comparison`, `sources:` listing
+   every source slug in the batch) that answers the sub-questions from step 1 across
+   the whole batch rather than per-source:
+   - A compact source table — `Source | Sub-question | Key finding | Note on bias` —
+     one row per source, wikilinked. Keep bias notes short (e.g. "vendor-authored",
+     "single case study", "no stated methodology").
+   - **Where sources conflict**, say so explicitly and give the likely reason
+     (different dates, methodologies, or definitions) rather than silently picking
+     one. Skip this if nothing conflicted.
+   - **Remaining gaps**: sub-questions the batch didn't fully answer, in one line
+     each — these are candidate follow-up **Deep research** or **Lint** items, not
+     open questions to leave dangling.
+   - Cross-link the synthesis from `overview.md` and any concept/entity pages it
+     bears on. Skip this step entirely for a single-source, narrow lookup where a
+     synthesis would just restate the one `sources/` page.
+7. Append one more `log.md` line for the research pass itself, **in addition to** the
+   per-source ingest lines from step 5 (format below).
+
+Log line: `## [DATE] research | <topic> (N sources found, M ingested) → synthesis filed`
+(drop `→ synthesis filed` if step 6 was skipped)
+
 ### Capture (user says "remember this …" / "jot this down")
 
 Frictionless capture — the user shouldn't have to think about files. Take the snippet
@@ -223,7 +294,8 @@ Scan for and report:
 - Missing cross-references.
 - Data gaps fillable with a web search.
 Then suggest new questions to investigate and sources to look for. Propose fixes;
-apply them only after the user confirms.
+apply them only after the user confirms. For a data gap, offer to run **Deep
+research** on it directly rather than just naming the gap.
 
 **Cadence (weekly nudge — kept quiet).** All state comes from `log.md`; no separate
 tracker. Two gates must **both** pass before you nudge:
@@ -261,10 +333,11 @@ Read it first on every query. It's the primary navigation at small/moderate scal
 Append-only. **Every entry starts with the same prefix** so `grep`/`tail` work:
 
 ```
-## [YYYY-MM-DD] ingest | Source Title
-## [YYYY-MM-DD] query  | question asked → page filed (if any)
-## [YYYY-MM-DD] lint   | N issues found, M fixed
-## [YYYY-MM-DD] lint   | skipped — user declined     # snoozes the nudge 7 days
+## [YYYY-MM-DD] ingest   | Source Title
+## [YYYY-MM-DD] query    | question asked → page filed (if any)
+## [YYYY-MM-DD] research | topic (N sources found, M ingested) → synthesis filed
+## [YYYY-MM-DD] lint     | N issues found, M fixed
+## [YYYY-MM-DD] lint     | skipped — user declined     # snoozes the nudge 7 days
 ```
 
 Last 5 events: `grep "^## \[" wiki/log.md | tail -5`
