@@ -2,7 +2,7 @@
 
 These are the literal prompts, in the order actually run (matching this repo's
 git history), that produced everything in this repository — no placeholders.
-Run these six against a fresh agent session in an empty directory and you get
+Run these seven against a fresh agent session in an empty directory and you get
 this exact project back.
 
 ## 0 — wire CLAUDE.md into the system prompt pipeline
@@ -118,6 +118,30 @@ and its per-provider export steps into CLAUDE.md and docs/guide.md.
 Add an MIT LICENSE file for this repo, and a short License section at the
 bottom of README.md crediting kepano/obsidian-skills for the Obsidian-markdown
 conventions this wiki reuses.
+```
+
+## 6 — strengthen Deep research with sub-question decomposition and a synthesis pass
+
+```
+Update the Deep research operation in CLAUDE.md, borrowing a few ideas from a
+rigorous "deep research" prompt style (Gemini's) without turning this into a
+heavyweight formal-report tool — keep the wiki's terse, cross-linked page
+style. Add: (1) before searching, break the topic into 2-5 justified
+sub-questions that together cover it, skipped for narrow single-fact lookups;
+(2) search per sub-question with varied phrasing, favoring a diverse mix of
+source types over many results from one type; (3) when shortlisting
+candidates for the user to approve, flag obvious slant (vendor content,
+opinion, single preprint) so the pick is bias-aware; (4) after the normal
+per-source ingest, file one short comparisons/research-<topic-slug>.md
+synthesis tying the batch together — a compact source table (source /
+sub-question / key finding / bias note), explicit notes where sources
+conflict and why, and a list of remaining gaps as candidate follow-up
+research/lint items — cross-linked from overview.md, skipped for
+single-source lookups. Update the research log-line format to optionally end
+"→ synthesis filed". Then update README.md's Deep research feature bullet and
+Research use-it bullet to reflect the new sub-question/bias/synthesis
+behavior, and add this exact step as a new numbered entry in
+RECREATE_PROMPTS.md.
 ```
 
 ---

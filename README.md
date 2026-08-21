@@ -12,6 +12,7 @@ or Windows) and point your assistant at `CLAUDE.md`.
 ## Features
 
 - **Capture & ingest** ([how](#use-it)) — drop files, URLs, or notes; Claude summarizes and cross-links them into pages.
+- **Deep research** ([how](#use-it)) — Claude splits the topic into sub-questions, searches the web with source diversity/bias in mind, downloads real sources into `raw/`, ingests them, then files a short synthesis comparing them.
 - **Ask & digest** ([how](#use-it)) — cited answers to your questions, plus "what's new" recaps.
 - **Health-check** ([how](#use-it)) — finds contradictions, orphans, and gaps; nudges ~weekly.
 - **Import past chats** ([details](docs/guide.md#import-past-chats)) — pull durable topics from ChatGPT / Claude / Gemini / Perplexity exports, selectively.
@@ -56,6 +57,10 @@ run only in **Claude Code** or another env that can execute code. See
 New here? Just say **`getting started`** and Claude walks you through your first source.
 
 - **Add:** drop a file into `raw/`, say `ingest <filename>` (or `ingest all`).
+- **Research:** `deep research <topic>` — Claude breaks the topic into sub-questions,
+  searches the web, shows you candidate sources (flagging obvious bias), downloads the
+  ones you approve into `raw/`, ingests them like any other source, then files a short
+  synthesis page comparing findings and noting any gaps.
 - **Capture:** say `remember this: …` — Claude files a quick note for you, no fuss.
 - **Ask:** `what does the wiki say about X?` — Claude answers with citations.
 - **Catch up:** `what's new?` — a short digest of what you've added lately.
