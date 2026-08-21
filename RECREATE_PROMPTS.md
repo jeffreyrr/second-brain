@@ -2,7 +2,7 @@
 
 These are the literal prompts, in the order actually run (matching this repo's
 git history), that produced everything in this repository — no placeholders.
-Run these seven against a fresh agent session in an empty directory and you get
+Run these eight against a fresh agent session in an empty directory and you get
 this exact project back.
 
 ## 0 — wire CLAUDE.md into the system prompt pipeline
@@ -142,6 +142,27 @@ single-source lookups. Update the research log-line format to optionally end
 Research use-it bullet to reflect the new sub-question/bias/synthesis
 behavior, and add this exact step as a new numbered entry in
 RECREATE_PROMPTS.md.
+```
+
+## 7 — add .agents/AGENTS.md to keep README and RECREATE_PROMPTS.md in sync
+
+```
+Add a project-level .agents/AGENTS.md. Its scope is maintaining this repo's own
+docs (README.md, RECREATE_PROMPTS.md, docs/guide.md) as derived artifacts of
+CLAUDE.md/tools/docs — distinct from CLAUDE.md itself, which governs routine
+wiki content work for the end user. Rule: whenever a change to this project
+adds, removes, or meaningfully alters a feature/operation (trigger phrase,
+operation step, file/folder convention, tool, log-line or frontmatter format),
+treat it as incomplete until README.md's Features list, Use-it bullets,
+folder-layout block, and License section are updated as needed; docs/guide.md
+gets a new section only when the feature needs more than a one-line
+explanation, following its existing per-topic "Prompt:" pattern; and
+RECREATE_PROMPTS.md gets a new numbered step, in actual chronological order,
+with the literal reproducing prompt (not a placeholder) plus an updated step
+count in the intro line — unless the change is a one-off local fix with no
+repeatable design decision, or is genuinely optional/on-demand setup, which
+goes under the Add-ons section instead. End with a cross-reference consistency
+pass across all four files (anchors, terminology, counts).
 ```
 
 ---
