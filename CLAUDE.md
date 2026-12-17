@@ -22,10 +22,29 @@ back to reading files directly. Navigate via `index.md` instead of search; for c
 read a small export directly, or ask the user to run the import where Python is
 available rather than loading a huge file into context.
 
+**Lifecycle skills.** This folder's own `ingest`, `query`, and `lint` skills live in
+`.agents/skills/`. They run the operations below on this wiki only. `ingest` also
+covers chat-history ingest. `query` also covers capture and digest. `lint` includes
+the weekly nudge. Page rules stay in this file. If a skill and this file disagree,
+follow this file and update the skill.
+
+**Advanced ingestion skills.** Same folder, same rule:
+
+- `defuddle` — clean Markdown from a URL or a saved HTML file.
+- `url-tweet-ingest` — one X, YouTube, or article URL. New raw snapshots may be
+  added at `raw/social/`, `raw/youtube/`, and `raw/Clippings/`. Existing raw files
+  stay unchanged.
+- `deep-research` — the **Deep research** operation below, with a follow-up hop
+  and a local check when the topic depends on a number. The user approves the URLs.
+- `autoresearch` — search, fetch, and file without that approval round. A
+  defuddle snapshot may be added under `raw/research/autoresearch-<topic-slug>/`.
+  Limits live in `.agents/skills/autoresearch/references/program.md`.
+
 ## Three layers
 
-1. **`raw/`** — sources (articles, papers, images, data). **Immutable**: read, never
-   edit or delete. The source of truth.
+1. **`raw/`** — sources (articles, papers, images, data). **Immutable once written**:
+   read, never edit or delete. New snapshots may be added by defuddle, URL ingest,
+   and deep research. The source of truth.
 2. **`wiki/`** — markdown you own entirely: summaries, entities, concepts,
    comparisons, overview. You create, update, and cross-link it.
 3. **`CLAUDE.md`** — this schema. Co-evolve it with the user when a convention changes.

@@ -140,7 +140,20 @@ an `.html` file.
 > `npm install -g defuddle`, then `defuddle parse "<url-or-file.html>" --md -o raw/<slug>.md`
 > to save cleaned markdown into `raw/`, and ingest it.
 
-From [kepano/defuddle](https://github.com/kepano/defuddle).
+From [kepano/defuddle](https://github.com/kepano/defuddle). The `/defuddle` skill in
+`.agents/skills/defuddle/` is the same step, scoped to this folder.
+
+### URL, post, and video ingest
+One X status, one YouTube link, or one article URL becomes a raw snapshot plus
+wiki pages. Articles go through defuddle into `raw/Clippings/`. Posts go to
+`raw/social/`. Videos go to `raw/youtube/`.
+
+**Prompt:**
+
+> /url-tweet-ingest https://example.com/article
+
+`/deep-research <topic>` shortlists sources and waits for you to pick them.
+`/autoresearch <topic>` searches and files without that pause. Both write this wiki.
 
 ### Obsidian-only extras *(optional)*
 JSON Canvas (`.canvas`), Bases (`.base`), and the Obsidian CLI — worth it only if you

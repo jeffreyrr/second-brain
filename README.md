@@ -15,6 +15,8 @@ or Windows) and point your assistant at `CLAUDE.md`.
 - **Deep research** ([how](#use-it)) — Claude splits the topic into sub-questions, searches the web with source diversity/bias in mind, downloads real sources into `raw/`, ingests them, then files a short synthesis comparing them.
 - **Ask & digest** ([how](#use-it)) — cited answers to your questions, plus "what's new" recaps.
 - **Health-check** ([how](#use-it)) — finds contradictions, orphans, and gaps; nudges ~weekly.
+- **Lifecycle skills** ([how](#use-it)) — `/ingest`, `/query`, and `/lint` in this folder, for this wiki only.
+- **Advanced ingestion** ([how](#use-it)) — `/defuddle`, `/url-tweet-ingest`, `/deep-research`, and `/autoresearch` on this wiki.
 - **Import past chats** ([details](docs/guide.md#import-past-chats)) — pull durable topics from ChatGPT / Claude / Gemini / Perplexity exports, selectively.
 - **Local search** ([details](docs/guide.md#running-the-python-helpers)) — fast BM25 over the whole wiki.
 - **Sync & mobile** ([details](docs/guide.md#sync-and-mobile)) — read and capture from any device.
@@ -23,11 +25,12 @@ or Windows) and point your assistant at `CLAUDE.md`.
 - **Optional add-ons** ([details](docs/guide.md#optional-add-ons)) — defuddle web clipper, Obsidian Canvas/Bases, qmd search upgrade.
 
 ```
-raw/       your sources (you add; Claude never edits)
-wiki/      the wiki Claude maintains (summaries, entities, concepts, index, log)
-tools/     search.py, chat_import.py, backup.py — local helpers (need Python; Claude Code)
-docs/      guide.md + Obsidian-markdown conventions
-CLAUDE.md  the rulebook Claude follows
+raw/            your sources (existing files stay unchanged)
+wiki/           the wiki Claude maintains (summaries, entities, concepts, index, log)
+tools/          search.py, chat_import.py, backup.py — local helpers (need Python; Claude Code)
+docs/           guide.md + Obsidian-markdown conventions
+.agents/skills/  lifecycle skills plus defuddle, url-tweet-ingest, deep-research, autoresearch
+CLAUDE.md       the rulebook Claude follows
 ```
 
 ## Setup
@@ -57,14 +60,16 @@ run only in **Claude Code** or another env that can execute code. See
 New here? Just say **`getting started`** and Claude walks you through your first source.
 
 - **Add:** drop a file into `raw/`, say `ingest <filename>` (or `ingest all`).
-- **Research:** `deep research <topic>` — Claude breaks the topic into sub-questions,
+- **Research:** `deep research <topic>` or `/deep-research` — Claude breaks the topic into sub-questions,
   searches the web, shows you candidate sources (flagging obvious bias), downloads the
   ones you approve into `raw/`, ingests them like any other source, then files a short
-  synthesis page comparing findings and noting any gaps.
+  synthesis page comparing findings and noting any gaps. `/autoresearch` is the unattended loop.
+- **A link:** paste an X, YouTube, or article URL, or say `/url-tweet-ingest`. It lands as a raw snapshot plus wiki pages.
 - **Capture:** say `remember this: …` — Claude files a quick note for you, no fuss.
 - **Ask:** `what does the wiki say about X?` — Claude answers with citations.
 - **Catch up:** `what's new?` — a short digest of what you've added lately.
-- **Maintain:** `health-check the wiki`. Claude also nudges ~weekly, only when needed.
+- **Maintain:** `health-check the wiki` or `/lint`. Claude also nudges ~weekly, only when needed.
+- **Skills:** `/ingest`, `/query`, and `/lint` run those operations from `.agents/skills/` on this wiki. `/ingest` also covers chat history. `/query` also covers capture and digest. `/defuddle`, `/url-tweet-ingest`, `/deep-research`, and `/autoresearch` are the advanced ingestion skills.
 - **Back up:** `back up my brain` — a timestamped snapshot (Claude Code). Your sync
   service also keeps per-file history; see [Backups and restore](docs/guide.md#backups-and-restore).
 - **Import past chats:** say `ingest my chat history` — Claude groups your ChatGPT /

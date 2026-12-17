@@ -2,7 +2,7 @@
 
 These are the literal prompts, in the order actually run (matching this repo's
 git history), that produced everything in this repository — no placeholders.
-Run these eight against a fresh agent session in an empty directory and you get
+Run these ten against a fresh agent session in an empty directory and you get
 this exact project back.
 
 ## 0 — wire CLAUDE.md into the system prompt pipeline
@@ -163,6 +163,47 @@ count in the intro line — unless the change is a one-off local fix with no
 repeatable design decision, or is genuinely optional/on-demand setup, which
 goes under the Add-ons section instead. End with a cross-reference consistency
 pass across all four files (anchors, terminology, counts).
+```
+
+## 8 — add this folder's ingest, query, and lint skills
+
+```
+Add this repository's own second-brain lifecycle skills under
+.agents/skills/ingest, .agents/skills/query, and .agents/skills/lint.
+Base them on CLAUDE.md in this folder. Do not create or edit skills outside
+this repository.
+
+ingest runs Ingest, HTML conversion, Ingest all, Ingest chat history, and
+Deep research. query runs Query, Capture, and Digest. lint runs Lint,
+including the weekly nudge. Each skill resolves the brain root as the
+directory that contains CLAUDE.md, writes only this wiki, and defers to
+CLAUDE.md for page shape, index lines, and log lines.
+
+Point CLAUDE.md at .agents/skills/. Update README.md's Features list, Use-it
+bullets, and folder-layout block. Append this step to RECREATE_PROMPTS.md
+and bump the intro step count.
+```
+
+## 9 — add the advanced ingestion skills
+
+```
+Add this repository's own advanced ingestion skills under .agents/skills/,
+based on the llm-wiki ingest family, and do not edit skills outside this
+repository. Leave Pocket and Instagram saves out; those pipelines are personal.
+
+defuddle extracts clean Markdown with the Defuddle CLI and, for this wiki,
+writes under raw/. url-tweet-ingest files one X, YouTube, or article URL as
+a new raw snapshot (raw/social/, raw/youtube/, or raw/Clippings/) plus
+wiki/sources and wiki/entities pages, with no discussion round.
+deep-research is the gated multi-hop pass: shortlist, user approves, save
+under raw/research/, ingest, file the synthesis in CLAUDE.md. autoresearch
+is the unattended loop, with limits in references/program.md, and it files
+this wiki only.
+
+Point the ingest skill's URL, deep-research, and autoresearch routes at
+those skills. Update CLAUDE.md, README.md (features, Use it, folder layout),
+raw/README.md, and the defuddle / URL section of docs/guide.md. Append this
+step and bump the intro step count.
 ```
 
 ---
