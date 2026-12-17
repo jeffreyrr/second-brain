@@ -2,7 +2,7 @@
 
 These are the literal prompts, in the order actually run (matching this repo's
 git history), that produced everything in this repository — no placeholders.
-Run these thirteen against a fresh agent session in an empty directory and you get
+Run these sixteen against a fresh agent session in an empty directory and you get
 this exact project back.
 
 ## 0 — wire CLAUDE.md into the system prompt pipeline
@@ -271,6 +271,59 @@ Use the agents file in my Google drive located at `My Drive/second-brain/CLAUDE.
 If it does not say that, update it to that sentence.
 
 Introduce it the same way as Quick setup: one sentence on what the paste does, then the prompt, then the note to start a new chat only if the system prompt changed. Append this step and bump the intro step count.
+```
+
+## 13 — drop the path-based Setup section and rename Update skills
+
+```
+In README.md, remove the Setup section (the absolute-path system-prompt line
+and the macOS/Windows copy-path steps). Keep Quick setup. Rename the
+Update skills heading to Quick update and leave that prompt as it is.
+Point the opening line of docs/guide.md at quick setup. Append this step
+and bump the intro step count.
+```
+
+## 14 — correct the six Use it lines that overclaimed
+
+```
+In README.md Use it, correct these six lines and leave the rest:
+
+A link: an X or YouTube URL, or /url-tweet-ingest, becomes a raw snapshot
+plus wiki pages. An article URL needs defuddle first.
+
+Catch up: what's new? stays in the chat. /weekly-digest files
+wiki/comparisons/digest-YYYY-MM-DD.md.
+
+Maintain: health-check the wiki or /lint. The nudge is once at the start
+of a session, and only when the wiki changed since the last lint and that
+lint was at least 7 days ago.
+
+Skills and Companion skills: list the slash phrases and point at Features
+for what each one does.
+
+Back up: any environment that can run python3 tools/backup.py writes the
+timestamped zip. Otherwise compress the folder by hand.
+
+Import past chats: the indexer groups ChatGPT, Claude.ai, and Claude Code.
+Gemini and Perplexity need a JSON conversion, or a small file read.
+
+Append this step and bump the intro step count.
+```
+
+## 15 — align the Features health-check and import lines
+
+```
+In README.md Features, align these two lines with Use it:
+
+Health-check finds contradictions, orphans, and gaps. It offers a lint
+once at the start of a session when the wiki has changed and the last
+lint was at least 7 days ago.
+
+Import past chats pulls durable topics from ChatGPT, Claude.ai, and
+Claude Code exports. Gemini and Perplexity need a JSON conversion or a
+small file read.
+
+Append this step and bump the intro step count.
 ```
 
 ---

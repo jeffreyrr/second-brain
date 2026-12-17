@@ -1,6 +1,6 @@
 # Extra notes
 
-Optional detail for the second brain. The `README.md` covers setup and daily use;
+Optional detail for the second brain. The `README.md` covers quick setup and daily use;
 this is everything else. Nothing here is required to get started.
 
 ## Sync and mobile
