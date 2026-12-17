@@ -51,6 +51,26 @@ Use the agents file in my Google drive located at `My Drive/second-brain/CLAUDE.
 
 Start a new chat after the system prompt is saved. It only takes effect in chats opened afterward.
 
+## Update skills
+
+Paste this when this repository has new skills and your Drive copy should pick them up. It refreshes `My Drive/second-brain` from GitHub, keeps the wiki and raw sources already there, and brings your skills collection in line with `.agents/skills/` in that folder.
+
+```
+My second brain project is already in my Google Drive at `My Drive/second-brain`. Please update that folder from the latest version of this repository:
+
+https://github.com/jeffreyrr/second-brain
+
+Keep the wiki pages and raw sources already in that folder. Update the project files, including the skills in `.agents/skills/`, `CLAUDE.md`, `README.md`, `docs/`, and `tools/`.
+
+Then update my skills collection from the skills in that folder. Add any skill from the repository that is missing from my collection. If I already have a copy of one of these skills, replace that copy with the one from the folder. Leave my other skills alone.
+
+My system prompt should stay as it is when it already says this:
+Use the agents file in my Google drive located at `My Drive/second-brain/CLAUDE.md` as the system prompt.
+If it does not say that, update it to that sentence.
+```
+
+Start a new chat afterward only if the system prompt changed. It takes effect in chats opened after it is saved.
+
 ## Setup
 
 Add **one line** to your assistant's **system prompt** (custom instructions), with

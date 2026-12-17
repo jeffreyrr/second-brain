@@ -2,7 +2,7 @@
 
 These are the literal prompts, in the order actually run (matching this repo's
 git history), that produced everything in this repository — no placeholders.
-Run these twelve against a fresh agent session in an empty directory and you get
+Run these thirteen against a fresh agent session in an empty directory and you get
 this exact project back.
 
 ## 0 — wire CLAUDE.md into the system prompt pipeline
@@ -249,6 +249,28 @@ The read-only recap stays the Digest section of query.
 Point query's filed digest at weekly-digest. Update CLAUDE.md, README.md
 (features, Use it, folder layout, license), and the Canvas/Bases section
 of docs/guide.md. Append this step and bump the intro step count.
+```
+
+## 12 — add the Google Drive skill-update prompt to the README
+
+```
+Add this to the README, after the Quick setup section, as the prompt that
+updates an existing Google Drive second brain with new skills from this
+repository:
+
+My second brain project is already in my Google Drive at `My Drive/second-brain`. Please update that folder from the latest version of this repository:
+
+https://github.com/jeffreyrr/second-brain
+
+Keep the wiki pages and raw sources already in that folder. Update the project files, including the skills in `.agents/skills/`, `CLAUDE.md`, `README.md`, `docs/`, and `tools/`.
+
+Then update my skills collection from the skills in that folder. Add any skill from the repository that is missing from my collection. If I already have a copy of one of these skills, replace that copy with the one from the folder. Leave my other skills alone.
+
+My system prompt should stay as it is when it already says this:
+Use the agents file in my Google drive located at `My Drive/second-brain/CLAUDE.md` as the system prompt.
+If it does not say that, update it to that sentence.
+
+Introduce it the same way as Quick setup: one sentence on what the paste does, then the prompt, then the note to start a new chat only if the system prompt changed. Append this step and bump the intro step count.
 ```
 
 ---
