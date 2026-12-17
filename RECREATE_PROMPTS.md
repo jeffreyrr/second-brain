@@ -2,7 +2,7 @@
 
 These are the literal prompts, in the order actually run (matching this repo's
 git history), that produced everything in this repository — no placeholders.
-Run these ten against a fresh agent session in an empty directory and you get
+Run these eleven against a fresh agent session in an empty directory and you get
 this exact project back.
 
 ## 0 — wire CLAUDE.md into the system prompt pipeline
@@ -204,6 +204,21 @@ Point the ingest skill's URL, deep-research, and autoresearch routes at
 those skills. Update CLAUDE.md, README.md (features, Use it, folder layout),
 raw/README.md, and the defuddle / URL section of docs/guide.md. Append this
 step and bump the intro step count.
+```
+
+## 10 — add the Google Drive quick-setup prompt to the README
+
+```
+Add this as a quick and easy setup documentation for the README.md:
+
+I would like to use this second brain project through my Google Drive, can you extract this second-brain project into a second-brain folder in the root of my Google Drive Folder.
+
+https://github.com/jeffreyrr/second-brain
+
+After that is setup I would like to add all of the skills in the repository to my skills collection.
+
+Finally I would like to update my system prompt to reference the CLAUDE.md file in the Google Drive second brain folder. The system prompt should be updated to look like this:
+Use the agents file in my Google drive located at `My Drive/second-brain/CLAUDE.md` as the system prompt.
 ```
 
 ---

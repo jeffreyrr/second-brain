@@ -33,6 +33,23 @@ docs/           guide.md + Obsidian-markdown conventions
 CLAUDE.md       the rulebook Claude follows
 ```
 
+## Quick setup
+
+Paste this to an assistant that can reach your Google Drive and your skills. It puts the project in `My Drive/second-brain`, adds this repo's skills to your collection, and points your system prompt at that folder's `CLAUDE.md`.
+
+```
+I would like to use this second brain project through my Google Drive, can you extract this second-brain project into a second-brain folder in the root of my Google Drive Folder.
+
+https://github.com/jeffreyrr/second-brain
+
+After that is setup I would like to add all of the skills in the repository to my skills collection.
+
+Finally I would like to update my system prompt to reference the CLAUDE.md file in the Google Drive second brain folder. The system prompt should be updated to look like this:
+Use the agents file in my Google drive located at `My Drive/second-brain/CLAUDE.md` as the system prompt.
+```
+
+Start a new chat after the system prompt is saved. It only takes effect in chats opened afterward.
+
 ## Setup
 
 Add **one line** to your assistant's **system prompt** (custom instructions), with
