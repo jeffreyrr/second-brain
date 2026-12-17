@@ -155,21 +155,23 @@ wiki pages. Articles go through defuddle into `raw/Clippings/`. Posts go to
 `/deep-research <topic>` shortlists sources and waits for you to pick them.
 `/autoresearch <topic>` searches and files without that pause. Both write this wiki.
 
-### Obsidian-only extras *(optional)*
-JSON Canvas (`.canvas`), Bases (`.base`), and the Obsidian CLI — worth it only if you
-work inside Obsidian.
+### Obsidian Canvas, Bases, and CLI *(skills included; viewing needs Obsidian)*
+
+`canvas`, `json-canvas`, `obsidian-bases`, `obsidian-cli`, and `obsidian-markdown`
+live in `.agents/skills/`. Canvas files go in `wiki/canvases/`. Images and PDFs added
+to a canvas go in `wiki/canvases/attachments/`. A `.base` file is a view over notes.
+The `obsidian` command is the desktop app's CLI, not an npm package. Wiki pages still
+follow `docs/obsidian-markdown.md`.
 
 **Prompt:**
 
-> Set up Obsidian Canvas/Bases support: read the relevant skill in
-> kepano/obsidian-skills (json-canvas, obsidian-bases, or obsidian-cli) and follow it
-> to create a `.canvas` map / `.base` view over my key wiki pages.
+> /canvas
 
-From [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills).
-
-**Not bundled:** [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian)
-— a capable framework, but a Python 3.11+ package that needs WSL to write on Windows,
-which breaks the extract-and-go, native-on-both-OSes goal. Design reference only.
+From [kepano/obsidian-skills](https://github.com/kepano/obsidian-skills). The canvas
+workflow, plus `/think`, `/save`, and `/spark`, is adapted from
+[AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian).
+That project's Python package is not included. `/meeting-prep`,
+`/proposal-sow-draft`, and `/weekly-digest` are procedures for this folder.
 
 ## Growing it
 

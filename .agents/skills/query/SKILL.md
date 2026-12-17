@@ -18,7 +18,8 @@ This skill covers Query, Capture, and Digest. Use the real current date from the
 
 - A question about the wiki: **Query**.
 - `remember this` / `jot this down`: **Capture**.
-- `what's new` / `weekly digest` / `catch me up`: **Digest**. File the digest only when the user asks for a running record.
+- `what's new` / `weekly digest` / `catch me up`: **Digest**. File the digest only when the user asks for a running record. Filing follows `.agents/skills/weekly-digest/SKILL.md`.
+- `/save` or "file this": `.agents/skills/save/SKILL.md`. A one-liner stays **Capture**.
 
 ## Query
 
@@ -39,4 +40,4 @@ This skill covers Query, Capture, and Digest. Use the real current date from the
 1. Read recent `wiki/log.md` entries and the pages updated since the last digest or lint.
 2. Summarize what was added, what changed, and which new connections showed up.
 3. Suggest 2–3 next steps: a question to explore, a thin page to grow, or a source to find.
-4. Offer to file `wiki/comparisons/digest-<date>.md`. Write that page only when the user wants a running record. A filed digest updates `wiki/index.md` and `wiki/log.md` the same way as any other filed answer. Otherwise leave no trace.
+4. Offer to file the digest. When the user wants a running record, follow `.agents/skills/weekly-digest/SKILL.md`. Otherwise leave no trace.

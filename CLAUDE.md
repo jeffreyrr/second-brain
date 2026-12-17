@@ -40,6 +40,17 @@ follow this file and update the skill.
   defuddle snapshot may be added under `raw/research/autoresearch-<topic-slug>/`.
   Limits live in `.agents/skills/autoresearch/references/program.md`.
 
+**Companion skills.** Same folder, same rule. The procedure lives in the skill. If a skill and this file disagree, follow this file and update the skill.
+
+- `think` — ten-stage loop for a hard decision. It does not write files.
+- `save` — file a conversation insight as a page in this schema. A one-liner stays Capture.
+- `spark` — read-only scan of recently touched pages. It does not create pages.
+- `canvas` — `wiki/canvases/*.canvas`, with attachments under `wiki/canvases/attachments/`. A format question uses `json-canvas`.
+- `json-canvas`, `obsidian-bases`, `obsidian-cli`, `obsidian-markdown` — Obsidian canvas files, Bases views, the desktop CLI, and Obsidian markdown. Wiki pages still follow the syntax section below.
+- `meeting-prep` — a one-page brief from pages already in this wiki. It does not invent owners.
+- `proposal-sow-draft` — a skeleton from a named wiki page. Rates stay blank unless the wiki states them.
+- `weekly-digest` — file the last 7 days as `wiki/comparisons/digest-YYYY-MM-DD.md`. The read-only recap stays Digest.
+
 ## Three layers
 
 1. **`raw/`** — sources (articles, papers, images, data). **Immutable once written**:
@@ -60,6 +71,7 @@ wiki/
   entities/         people, orgs, products, places
   concepts/         ideas, methods, themes
   comparisons/      tables / analyses filed from queries
+  canvases/         Obsidian canvas files (create on first use)
 ```
 
 Create subfolders on first use — don't scaffold empty dirs.
@@ -289,8 +301,8 @@ A friendly read-only recap — good for staying engaged:
 2. Summarize in a few lines: what was added, what changed, notable new connections.
 3. Suggest 2–3 next steps — a question worth exploring, a thin page worth growing, a
    source worth finding.
-4. Offer to file it (e.g. `comparisons/digest-<date>.md`) only if the user wants a
-   running record; otherwise leave no trace.
+4. Offer to file it only if the user wants a running record; otherwise leave no
+   trace. Filing is the `weekly-digest` skill.
 
 ### Back up (user says "back up my brain" / "snapshot")
 

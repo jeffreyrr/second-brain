@@ -17,19 +17,20 @@ or Windows) and point your assistant at `CLAUDE.md`.
 - **Health-check** ([how](#use-it)) — finds contradictions, orphans, and gaps; nudges ~weekly.
 - **Lifecycle skills** ([how](#use-it)) — `/ingest`, `/query`, and `/lint` in this folder, for this wiki only.
 - **Advanced ingestion** ([how](#use-it)) — `/defuddle`, `/url-tweet-ingest`, `/deep-research`, and `/autoresearch` on this wiki.
+- **Companion skills** ([how](#use-it)) — `/think`, `/save`, `/spark`, `/canvas`, Obsidian format skills, `/meeting-prep`, `/proposal-sow-draft`, and `/weekly-digest`.
 - **Import past chats** ([details](docs/guide.md#import-past-chats)) — pull durable topics from ChatGPT / Claude / Gemini / Perplexity exports, selectively.
 - **Local search** ([details](docs/guide.md#running-the-python-helpers)) — fast BM25 over the whole wiki.
 - **Sync & mobile** ([details](docs/guide.md#sync-and-mobile)) — read and capture from any device.
 - **Obsidian view** ([details](docs/guide.md#using-obsidian)) — browse the linked graph on desktop or phone.
 - **Backups & restore** ([details](docs/guide.md#backups-and-restore)) — timestamped snapshots plus per-file version history.
-- **Optional add-ons** ([details](docs/guide.md#optional-add-ons)) — defuddle web clipper, Obsidian Canvas/Bases, qmd search upgrade.
+- **Optional add-ons** ([details](docs/guide.md#optional-add-ons)) — defuddle CLI, qmd search. Canvas and Bases skills are included; viewing them needs Obsidian.
 
 ```
 raw/            your sources (existing files stay unchanged)
-wiki/           the wiki Claude maintains (summaries, entities, concepts, index, log)
+wiki/           the wiki Claude maintains (summaries, entities, concepts, index, log; canvases/ on first canvas)
 tools/          search.py, chat_import.py, backup.py — local helpers (need Python; Claude Code)
 docs/           guide.md + Obsidian-markdown conventions
-.agents/skills/  lifecycle skills plus defuddle, url-tweet-ingest, deep-research, autoresearch
+.agents/skills/  lifecycle, ingestion, and companion skills
 CLAUDE.md       the rulebook Claude follows
 ```
 
@@ -86,7 +87,8 @@ New here? Just say **`getting started`** and Claude walks you through your first
 - **Ask:** `what does the wiki say about X?` — Claude answers with citations.
 - **Catch up:** `what's new?` — a short digest of what you've added lately.
 - **Maintain:** `health-check the wiki` or `/lint`. Claude also nudges ~weekly, only when needed.
-- **Skills:** `/ingest`, `/query`, and `/lint` run those operations from `.agents/skills/` on this wiki. `/ingest` also covers chat history. `/query` also covers capture and digest. `/defuddle`, `/url-tweet-ingest`, `/deep-research`, and `/autoresearch` are the advanced ingestion skills.
+- **Skills:** `/ingest`, `/query`, and `/lint` run those operations from `.agents/skills/` on this wiki. `/ingest` also covers chat history. `/query` also covers capture and the read-only digest. `/defuddle`, `/url-tweet-ingest`, `/deep-research`, and `/autoresearch` are the advanced ingestion skills.
+- **Companion skills:** `/think` walks a hard decision and does not write files. `/save` files an insight into this wiki. `/spark` reports recurring themes and does not create pages. `/canvas` maintains `wiki/canvases/`. `/weekly-digest` files the last 7 days. `/meeting-prep` and `/proposal-sow-draft` draft from pages already here. `/json-canvas`, `/obsidian-bases`, `/obsidian-cli`, and `/obsidian-markdown` cover Obsidian files. See [Optional add-ons](docs/guide.md#optional-add-ons).
 - **Back up:** `back up my brain` — a timestamped snapshot (Claude Code). Your sync
   service also keeps per-file history; see [Backups and restore](docs/guide.md#backups-and-restore).
 - **Import past chats:** say `ingest my chat history` — Claude groups your ChatGPT /
@@ -102,5 +104,6 @@ Every feature in depth → [`docs/guide.md`](docs/guide.md) · the assistant's f
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Reuses MIT-licensed conventions from
-[kepano/obsidian-skills](https://github.com/kepano/obsidian-skills); attributions are in
-[`docs/guide.md`](docs/guide.md#optional-add-ons).
+[kepano/obsidian-skills](https://github.com/kepano/obsidian-skills) and adapted
+skills from [AgriciDaniel/claude-obsidian](https://github.com/AgriciDaniel/claude-obsidian).
+Attributions are in [`docs/guide.md`](docs/guide.md#optional-add-ons).

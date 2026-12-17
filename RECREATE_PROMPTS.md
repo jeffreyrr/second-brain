@@ -2,7 +2,7 @@
 
 These are the literal prompts, in the order actually run (matching this repo's
 git history), that produced everything in this repository — no placeholders.
-Run these eleven against a fresh agent session in an empty directory and you get
+Run these twelve against a fresh agent session in an empty directory and you get
 this exact project back.
 
 ## 0 — wire CLAUDE.md into the system prompt pipeline
@@ -221,6 +221,36 @@ Finally I would like to update my system prompt to reference the CLAUDE.md file 
 Use the agents file in my Google drive located at `My Drive/second-brain/CLAUDE.md` as the system prompt.
 ```
 
+## 11 — add the companion skills that were still only in the personal vault
+
+```
+Add the missing skills to this project, under .agents/skills/, and do not
+edit skills outside this repository. Leave Instagram saves and Pocket out.
+
+Copy json-canvas, obsidian-bases, obsidian-cli, and obsidian-markdown,
+including their references, from kepano/obsidian-skills (MIT). Wiki pages
+still follow CLAUDE.md and docs/obsidian-markdown.md.
+
+Rewrite think, save, spark, and canvas so the brain root is the directory
+that contains this CLAUDE.md. think does not write files. save uses this
+schema's frontmatter, index line, and a query log line; a one-liner stays
+Capture. spark is read-only. canvas writes wiki/canvases/ and
+wiki/canvases/attachments/, with relative paths only, and defers format
+questions to json-canvas. Adapt them from AgriciDaniel/claude-obsidian (MIT).
+
+Rewrite meeting-prep, proposal-sow-draft, and weekly-digest as portable
+procedures. Do not copy client rooms, rates, or scripts this repo does not
+have. meeting-prep briefs from pages already here and does not invent
+owners. proposal-sow-draft leaves rates blank unless the wiki states them
+and does not send anything. weekly-digest files
+wiki/comparisons/digest-YYYY-MM-DD.md from the last 7 days of wiki/log.md.
+The read-only recap stays the Digest section of query.
+
+Point query's filed digest at weekly-digest. Update CLAUDE.md, README.md
+(features, Use it, folder layout, license), and the Canvas/Bases section
+of docs/guide.md. Append this step and bump the intro step count.
+```
+
 ---
 
 ## Add-ons (not part of the build history — run on demand when needed)
@@ -232,9 +262,8 @@ raw/<slug>.md to save cleaned markdown into raw/, and ingest it.
 ```
 
 ```
-Set up Obsidian Canvas/Bases support: read the relevant skill in
-kepano/obsidian-skills (json-canvas, obsidian-bases, or obsidian-cli) and
-follow it to create a .canvas map / .base view over my key wiki pages.
+Create a canvas for this wiki: follow .agents/skills/canvas/SKILL.md and
+write wiki/canvases/. View it in Obsidian.
 ```
 
 ```
